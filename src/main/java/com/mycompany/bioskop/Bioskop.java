@@ -35,6 +35,7 @@ public class Bioskop {
     // AGGREGATION
     public void tambahFilm(Film film) {
         daftarFilm.add(film);
+        simpanDataKeFile();
     }
 
     public void tambahPelanggan(Pelanggan pelanggan) {

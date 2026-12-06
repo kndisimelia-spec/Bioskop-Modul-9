@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12"
+      alignment="CENTER"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.mycompany.bioskop.DashboardController"
+      prefWidth="750"
+      prefHeight="650">
+
+    <padding>
+        <Insets top="20" right="25" bottom="20" left="25"/>
+    </padding>
+
+    <Label text="SISTEM MANAJEMEN BIOSKOP"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <Label text="FORM TAMBAH FILM"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="12" vgap="10">
+
+        <Label text="Judul Film:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="fieldJudul"
+                   promptText="Masukkan judul film"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Nomor Film:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="fieldNomor"
+                   promptText="Masukkan nomor film"
+                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Jam Tayang:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="fieldJam"
+                   promptText="Contoh: 10:00"
+                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Jenis Film:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <ComboBox fx:id="comboJenis"
+                  promptText="Pilih jenis film"
+                  GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Studio:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <TextField fx:id="fieldStudio"
+                   promptText="Masukkan nomor studio"
+                   GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="Sinopsis:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+        <TextArea fx:id="fieldSinopsis"
+                  promptText="Masukkan sinopsis film"
+                  prefRowCount="2"
+                  wrapText="true"
+                  GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <Label text="Tanggal Tayang:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+        <DatePicker fx:id="dateTayang"
+                    promptText="Pilih tanggal tayang"
+                    GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+        <Label text="Subtitle:" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+        <CheckBox fx:id="checkSubtitle"
+                  text="Tersedia subtitle"
+                  GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER">
+
+        <Button text="Tambah Film"
+                onAction="#tambahFilm"/>
+
+        <Button text="Bersihkan"
+                onAction="#bersihkanForm"/>
+
+        <Button text="Tampilkan Film"
+                onAction="#tampilkanFilm"/>
+
+        <Button text="Logout"
+                onAction="#logout"/>
+
+    </HBox>
+
+    <Separator/>
+
+    <Label text="DAFTAR FILM"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <TextArea fx:id="areaDaftarFilm"
+              editable="false"
+              prefHeight="150"
+              promptText="Daftar film akan ditampilkan di sini."/>
+
+</VBox>

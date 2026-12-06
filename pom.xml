@@ -21,6 +21,12 @@ http://maven.apache.org/xsd/maven-4.0.0.xsd">
         <artifactId>javafx-controls</artifactId>
         <version>${javafx.version}</version>
     </dependency>
+
+    <dependency>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-fxml</artifactId>
+        <version>${javafx.version}</version>
+    </dependency>
 </dependencies>
 
 <build>

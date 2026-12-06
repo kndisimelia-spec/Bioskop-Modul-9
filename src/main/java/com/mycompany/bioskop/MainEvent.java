@@ -1,5 +1,8 @@
 package com.mycompany.bioskop;
 
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import java.io.IOException;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
@@ -146,23 +149,57 @@ public void start(Stage stage) {
 
     Scene sceneDashboard = new Scene(halamanDashboard, 850, 550);
 
-    // EVENT LOGIN
-   
+   // EVENT LOGIN
+
     tombolLogin.setOnAction(event -> {
 
         if (username.getText().equals("admin")
                 && password.getText().equals("12345")) {
 
-            stage.setScene(sceneDashboard);
-            stage.setTitle("Dashboard Bioskop");
+            try {
+
+                java.net.URL lokasiFXML = getClass().getResource(
+                        "/fxml/DashboardView.fxml"
+                );
+
+                System.out.println("Lokasi FXML: " + lokasiFXML);
+
+                if (lokasiFXML == null) {
+                    throw new Exception(
+                            "DashboardView.fxml tidak ditemukan!"
+                    );
+                }
+
+                FXMLLoader loader = new FXMLLoader(lokasiFXML);
+
+                Parent halamanForm = loader.load();
+
+                DashboardController controller =
+                        loader.getController();
+
+                controller.setBioskop(bioskop);
+                controller.setSceneLogin(sceneLogin);
+                controller.setLoginFields(username, password, pesan);
+                
+                Scene sceneForm = new Scene(halamanForm);
+
+                stage.setScene(sceneForm);
+                stage.setTitle("Form Manajemen Film");
+                stage.centerOnScreen();
+
+            } catch (Exception e) {
+
+                e.printStackTrace();
+
+            }
 
         } else {
+
             pesan.setText("Username atau password salah!");
+
         }
     });
 
-    password.setOnAction(event -> tombolLogin.fire());
-    
     // EVENT MOUSE
     tombolLogin.setOnMouseEntered(event -> {
         tombolLogin.setStyle(
