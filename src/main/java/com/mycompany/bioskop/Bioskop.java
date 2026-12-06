@@ -356,4 +356,13 @@ public class Bioskop {
 
         bioskop.menu();
     }
+// Mengambil daftar film
+public ArrayList<Film> getDaftarFilm() {
+    return daftarFilm;
+}
+
+// Mengambil daftar pelanggan
+public HashMap<String, Pelanggan> getDaftarPelanggan() {
+    return daftarPelanggan;
+}
 }
